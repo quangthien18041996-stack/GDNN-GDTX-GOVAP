@@ -142,7 +142,7 @@
             </div>
             <div class="slip-header-right">
               <h2 class="slip-doc-title">PHIẾU LƯƠNG NHÂN VIÊN</h2>
-              <p class="slip-doc-period" id="displayPeriod">THÁNG 10, 11, Q3 NĂM 2026</p>
+              <p class="slip-doc-period" id="displayPeriod">THÁNG 11 NĂM 2026</p>
               <p class="slip-doc-unit">Đơn vị tính: VNĐ</p>
             </div>
           </div>
@@ -151,76 +151,103 @@
           <div class="slip-table-container">
             <table class="official-slip-table">
               <tbody>
-                <!-- Họ và tên -->
+                <!-- Thông tin viên chức & tài khoản -->
                 <tr class="row-employee">
-                  <td class="col-head font-bold" colspan="2">Họ và tên</td>
+                  <td class="col-head font-bold" colspan="2">Họ và tên viên chức</td>
                   <td class="col-val font-bold text-primary name-cell" id="valHoTen">---</td>
                 </tr>
+                <tr class="row-employee-sub">
+                  <td class="col-head font-bold" colspan="2">Căn cước công dân</td>
+                  <td class="col-val text-right font-mono" id="valCccd">---</td>
+                </tr>
+                <tr class="row-employee-sub">
+                  <td class="col-head font-bold" colspan="2">Số Tài khoản người hưởng</td>
+                  <td class="col-val text-right font-mono">
+                    <span id="valSoTk">---</span>
+                    <button type="button" class="btn-toggle-eye no-print" id="btnToggleBank" title="Ẩn/Hiện đầy đủ số tài khoản">
+                      <i class="fa-regular fa-eye" id="eyeIcon"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="row-employee-sub">
+                  <td class="col-head font-bold" colspan="2">Tên ngân hàng</td>
+                  <td class="col-val text-right" id="valTenNganHang">---</td>
+                </tr>
 
-                <!-- Nhóm 1: Tổng tiền lương -->
+                <!-- Nhóm 1: Lương và Phụ cấp -->
                 <tr>
-                  <td class="col-group font-bold" rowspan="7">Tổng tiền lương</td>
-                  <td class="col-label">Lương (hệ số, chức vụ, vượt khung)</td>
-                  <td class="col-val text-right font-mono" id="valLuongChinh">0</td>
+                  <td class="col-group font-bold" rowspan="9">Lương và các khoản phụ cấp</td>
+                  <td class="col-label">Hệ số lương</td>
+                  <td class="col-val text-right font-mono" id="valHsl">0</td>
                 </tr>
                 <tr>
-                  <td class="col-label">Phụ cấp ưu đãi</td>
-                  <td class="col-val text-right font-mono" id="valPcUuDai">0</td>
+                  <td class="col-label">Hệ số PC chức vụ</td>
+                  <td class="col-val text-right font-mono" id="valPccv">0</td>
                 </tr>
                 <tr>
-                  <td class="col-label">Thâm niên nhà giáo</td>
-                  <td class="col-val text-right font-mono" id="valThamNien">0</td>
+                  <td class="col-label">Thâm niên VK</td>
+                  <td class="col-val text-right font-mono" id="valTnvk">0%</td>
                 </tr>
                 <tr>
-                  <td class="col-label">Phụ cấp trách nhiệm</td>
-                  <td class="col-val text-right font-mono" id="valPcTrachNhiem">0</td>
+                  <td class="col-label">Tiền lương</td>
+                  <td class="col-val text-right font-mono" id="valTienLuong">0</td>
                 </tr>
                 <tr>
-                  <td class="col-label">Hệ số quy đổi NQ27</td>
-                  <td class="col-val text-right font-mono" id="valHsNq27">1.5</td>
+                  <td class="col-label">Tỷ lệ PCUD</td>
+                  <td class="col-val text-right font-mono" id="valTyLePcud">0%</td>
                 </tr>
                 <tr>
-                  <td class="col-label">Nghị Quyết 27 Quý 3</td>
-                  <td class="col-val text-right font-mono" id="valNq27Q3">0</td>
+                  <td class="col-label">PC UD GV</td>
+                  <td class="col-val text-right font-mono" id="valPcUdGv">0</td>
+                </tr>
+                <tr>
+                  <td class="col-label">Tỷ lệ PC TNNG</td>
+                  <td class="col-val text-right font-mono" id="valTyLeTnng">0%</td>
+                </tr>
+                <tr>
+                  <td class="col-label">PC TN Nhà Giáo</td>
+                  <td class="col-val text-right font-mono" id="valPcTnng">0</td>
                 </tr>
                 <tr class="row-subtotal">
                   <td class="col-label font-bold">Tổng thu nhập</td>
                   <td class="col-val text-right font-bold font-mono text-success" id="valTongThuNhap">0</td>
                 </tr>
 
-                <!-- Tạm ứng lương -->
-                <tr class="row-highlight">
-                  <td class="col-head font-bold" colspan="2">Tạm ứng lương</td>
-                  <td class="col-val text-right font-bold font-mono" id="valTamUng">0</td>
+                <!-- Nhóm 2: Giảm trừ, Bảo hiểm và Thuế TNCN -->
+                <tr>
+                  <td class="col-group font-bold" rowspan="7">Giảm trừ, bảo hiểm và thuế TNCN</td>
+                  <td class="col-label">Thu nhập chịu thuế</td>
+                  <td class="col-val text-right font-mono" id="valThuNhapChiuThue">0</td>
+                </tr>
+                <tr>
+                  <td class="col-label">Giảm trừ bản thân</td>
+                  <td class="col-val text-right font-mono" id="valGiamTruBanThan">0</td>
+                </tr>
+                <tr>
+                  <td class="col-label">Người phụ thuộc (Số người)</td>
+                  <td class="col-val text-right font-mono" id="valSoNguoiPhuThuoc">0</td>
+                </tr>
+                <tr>
+                  <td class="col-label">Giảm trừ người phụ thuộc (Thành tiền)</td>
+                  <td class="col-val text-right font-mono" id="valGiamTruPhuThuoc">0</td>
+                </tr>
+                <tr class="row-deduction">
+                  <td class="col-label font-bold">Bảo hiểm 10,5%</td>
+                  <td class="col-val text-right font-bold font-mono text-danger" id="valBaoHiem">0</td>
+                </tr>
+                <tr>
+                  <td class="col-label">Thu nhập tính thuế</td>
+                  <td class="col-val text-right font-mono" id="valThuNhapTinhThue">0</td>
+                </tr>
+                <tr class="row-deduction">
+                  <td class="col-label font-bold">Thuế TNCN</td>
+                  <td class="col-val text-right font-bold font-mono text-danger" id="valThueTncn">0</td>
                 </tr>
 
-                <!-- Nhóm 2: Các khoản phải khấu trừ -->
-                <tr>
-                  <td class="col-group font-bold" rowspan="5">Các khoản phải khấu trừ vào lương</td>
-                  <td class="col-label">Bảo hiểm</td>
-                  <td class="col-val text-right font-mono" id="valBaoHiem">0</td>
-                </tr>
-                <tr>
-                  <td class="col-label">Truy thu</td>
-                  <td class="col-val text-right font-mono" id="valTruyThu">0</td>
-                </tr>
-                <tr>
-                  <td class="col-label">Số người phụ thuộc đăng ký</td>
-                  <td class="col-val text-right font-mono" id="valPhuThuoc">-</td>
-                </tr>
-                <tr>
-                  <td class="col-label">Thuế TNCN</td>
-                  <td class="col-val text-right font-mono" id="valThueTncn">0</td>
-                </tr>
-                <tr class="row-subtotal">
-                  <td class="col-label font-bold">Tổng</td>
-                  <td class="col-val text-right font-bold font-mono text-danger" id="valTongKhauTru">0</td>
-                </tr>
-
-                <!-- Thực lĩnh -->
+                <!-- Thực nhận -->
                 <tr class="row-grand-total">
-                  <td class="col-head font-bold text-lg" colspan="2">Thực lĩnh</td>
-                  <td class="col-val text-right font-bold text-lg font-mono text-primary" id="valThucLinh">0</td>
+                  <td class="col-head font-bold text-lg" colspan="2">Thực nhận</td>
+                  <td class="col-val text-right font-bold text-lg font-mono text-primary" id="valThucNhan">0</td>
                 </tr>
               </tbody>
             </table>
@@ -259,7 +286,7 @@
                   <input type="radio" name="confirmStatus" value="Đúng thông tin" checked>
                   <div class="option-content">
                     <div class="option-title"><i class="fa-solid fa-circle-check"></i> Đúng thông tin</div>
-                    <div class="option-desc">Các hệ số lương và tỷ lệ phụ cấp của tôi hoàn toàn chính xác.</div>
+                    <div class="option-desc">Các thông tin tài khoản, lương, phụ cấp, bảo hiểm, thuế và thực nhận của tôi hoàn toàn chính xác.</div>
                   </div>
                 </label>
 
@@ -279,7 +306,7 @@
                 <textarea 
                   id="confirmNote" 
                   rows="2" 
-                  placeholder="Nhập nội dung thắc mắc hoặc thông tin cần điều chỉnh (ví dụ: HSL của tôi tháng này là...)"
+                  placeholder="Nhập nội dung thắc mắc hoặc thông tin cần điều chỉnh (ví dụ: Số tài khoản, số người phụ thuộc, tiền lương...)"
                 ></textarea>
               </div>
 

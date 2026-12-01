@@ -187,57 +187,53 @@ document.addEventListener('DOMContentLoaded', () => {
     return num.toLocaleString('vi-VN');
   }
 
+  // Định dạng hệ số (tối đa 2 chữ số thập phân)
+  function formatCoef(val) {
+    if (val === null || val === undefined || val === '') return '0';
+    const num = Number(val);
+    if (isNaN(num)) return '0';
+    return num === 0 ? '0' : num.toFixed(2).replace('.', ',');
+  }
+
   // 3. Hiển thị thông tin lên giao diện
   function displayResult(data) {
-    const elHoTen = document.getElementById('valHoTen');
-    if (elHoTen) elHoTen.textContent = data.ho_ten || '---';
+    const setText = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
 
-    const elLuongChinh = document.getElementById('valLuongChinh');
-    if (elLuongChinh) elLuongChinh.textContent = formatVnd(data.luong_chinh);
+    setText('valHoTen', data.ho_ten || '---');
+    setText('valCccd', data.cccd_full || '---');
+    setText('valTenNganHang', data.ten_ngan_hang || '---');
 
-    const elPcUuDai = document.getElementById('valPcUuDai');
-    if (elPcUuDai) elPcUuDai.textContent = formatVnd(data.pc_uudai);
+    // Hiển thị rõ số tài khoản để viên chức dễ đối chiếu, vẫn cho phép bấm nút con mắt để ẩn
+    isBankMasked = false;
+    updateBankDisplay();
 
-    const elThamNien = document.getElementById('valThamNien');
-    if (elThamNien) elThamNien.textContent = formatVnd(data.tham_nien);
+    // Lương và các khoản phụ cấp
+    setText('valHsl', formatCoef(data.hsl));
+    setText('valPccv', formatCoef(data.pccv));
+    setText('valTnvk', formatPercent(data.tnvk));
+    setText('valTienLuong', formatVnd(data.tien_luong));
+    setText('valTyLePcud', formatPercent(data.ty_le_pcud));
+    setText('valPcUdGv', formatVnd(data.pc_ud_gv));
+    setText('valTyLeTnng', formatPercent(data.ty_le_tnng));
+    setText('valPcTnng', formatVnd(data.pc_tnng));
+    setText('valTongThuNhap', formatVnd(data.tong_thu_nhap));
 
-    const elPcTrachNhiem = document.getElementById('valPcTrachNhiem');
-    if (elPcTrachNhiem) elPcTrachNhiem.textContent = formatVnd(data.pc_trach_nhiem);
+    // Giảm trừ, bảo hiểm và thuế TNCN
+    setText('valThuNhapChiuThue', formatVnd(data.thu_nhap_chiu_thue));
+    setText('valGiamTruBanThan', formatVnd(data.giam_tru_ban_than));
+    setText('valSoNguoiPhuThuoc', (data.so_nguoi_phu_thuoc !== undefined && data.so_nguoi_phu_thuoc !== null) ? String(data.so_nguoi_phu_thuoc) : '0');
+    setText('valGiamTruPhuThuoc', formatVnd(data.giam_tru_phu_thuoc));
+    setText('valBaoHiem', formatVnd(data.bao_hiem));
+    setText('valThuNhapTinhThue', formatVnd(data.thu_nhap_tinh_thue));
+    setText('valThueTncn', formatVnd(data.thue_tncn));
 
-    const elHsNq27 = document.getElementById('valHsNq27');
-    if (elHsNq27) elHsNq27.textContent = (data.hs_nq27 !== undefined && data.hs_nq27 !== null) ? Number(data.hs_nq27).toString() : '1.5';
+    // Thực nhận
+    setText('valThucNhan', formatVnd(data.thuc_nhan));
 
-    const elNq27Q3 = document.getElementById('valNq27Q3');
-    if (elNq27Q3) elNq27Q3.textContent = formatVnd(data.nq27_q3);
-
-    const elTongThuNhap = document.getElementById('valTongThuNhap');
-    if (elTongThuNhap) elTongThuNhap.textContent = formatVnd(data.tong_thu_nhap);
-
-    const elTamUng = document.getElementById('valTamUng');
-    if (elTamUng) elTamUng.textContent = formatVnd(data.tam_ung || 0);
-
-    const elBaoHiem = document.getElementById('valBaoHiem');
-    if (elBaoHiem) elBaoHiem.textContent = formatVnd(data.bao_hiem);
-
-    const elTruyThu = document.getElementById('valTruyThu');
-    if (elTruyThu) elTruyThu.textContent = formatVnd(data.truy_thu);
-
-    const elPhuThuoc = document.getElementById('valPhuThuoc');
-    if (elPhuThuoc) {
-      elPhuThuoc.textContent = (data.phu_thuoc !== null && data.phu_thuoc !== undefined && data.phu_thuoc !== '') ? data.phu_thuoc : '-';
-    }
-
-    const elThueTncn = document.getElementById('valThueTncn');
-    if (elThueTncn) elThueTncn.textContent = formatVnd(data.thue_tncn);
-
-    const elTongKhauTru = document.getElementById('valTongKhauTru');
-    if (elTongKhauTru) elTongKhauTru.textContent = formatVnd(data.tong_khau_tru);
-
-    const elThucLinh = document.getElementById('valThucLinh');
-    if (elThucLinh) elThucLinh.textContent = formatVnd(data.thuc_linh);
-
-    const elPeriod = document.getElementById('displayPeriod');
-    if (elPeriod && data.period) elPeriod.textContent = data.period;
+    if (data.period) setText('displayPeriod', data.period);
 
     // Xử lý hiển thị khối xác nhận
     renderConfirmationUI(data.confirmation);

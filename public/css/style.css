@@ -1139,12 +1139,19 @@ body {
   .official-slip-table td {
     border: 1px solid #000 !important;
     color: #000 !important;
-    padding: 7px 10px !important;
+    padding: 5px 9px !important;
+    font-size: 9.5pt !important;
+  }
+
+  .official-slip-table .row-grand-total td {
+    padding: 8px 9px !important;
+    font-size: 11pt !important;
   }
 
   .official-slip-table .col-group,
   .official-slip-table .col-head,
   .official-slip-table .row-subtotal td,
+  .official-slip-table .row-deduction td,
   .official-slip-table .row-grand-total td {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -1328,6 +1335,15 @@ body {
 .official-slip-table .row-subtotal td {
   border-top: 1.5px solid #475569;
   border-bottom: 1.5px solid #475569;
+}
+
+.official-slip-table .row-deduction {
+  background-color: #fef2f2;
+}
+
+.official-slip-table .row-employee-sub td {
+  padding: 8px 14px;
+  font-size: 0.92rem;
 }
 
 .official-slip-table .row-highlight {
