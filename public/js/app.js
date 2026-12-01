@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const valHoTen = document.getElementById('valHoTen');
   const valMs = document.getElementById('valMs');
   const valCccd = document.getElementById('valCccd');
+  const btnToggleCccd = document.getElementById('btnToggleCccd');
+  const eyeIconCccd = document.getElementById('eyeIconCccd');
   const valChucVu = document.getElementById('valChucVu');
   const valMaNgach = document.getElementById('valMaNgach');
   const valSoTk = document.getElementById('valSoTk');
@@ -54,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let countdownTimer = null;
   let remainingSeconds = 120;
   let currentRecord = null;
+  let isCccdMasked = true;
   let isBankMasked = true;
 
   // 1. Tải CAPTCHA từ server
@@ -203,11 +206,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     setText('valHoTen', data.ho_ten || '---');
-    setText('valCccd', data.cccd_full || '---');
     setText('valTenNganHang', data.ten_ngan_hang || '---');
 
-    // Hiển thị rõ số tài khoản để viên chức dễ đối chiếu, vẫn cho phép bấm nút con mắt để ẩn
-    isBankMasked = false;
+    // Mặc định ẩn 50% số CCCD và số tài khoản khi mới mở, bấm con mắt mới hiện đầy đủ
+    isCccdMasked = true;
+    isBankMasked = true;
+    updateCccdDisplay();
     updateBankDisplay();
 
     // Lương và các khoản phụ cấp
@@ -356,7 +360,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Ẩn / Hiện số tài khoản ngân hàng (nếu có trường này)
+  // Ẩn / Hiện số CCCD (mặc định ẩn 50% con số)
+  function updateCccdDisplay() {
+    if (!currentRecord || !valCccd) return;
+    if (isCccdMasked) {
+      valCccd.textContent = currentRecord.cccd_masked || '---';
+      if (eyeIconCccd) eyeIconCccd.className = 'fa-regular fa-eye-slash';
+      if (btnToggleCccd) btnToggleCccd.title = 'Bấm để xem đầy đủ số CCCD';
+    } else {
+      valCccd.textContent = currentRecord.cccd_full || '---';
+      if (eyeIconCccd) eyeIconCccd.className = 'fa-regular fa-eye';
+      if (btnToggleCccd) btnToggleCccd.title = 'Bấm để ẩn số CCCD';
+    }
+  }
+
+  if (btnToggleCccd) {
+    btnToggleCccd.addEventListener('click', () => {
+      isCccdMasked = !isCccdMasked;
+      updateCccdDisplay();
+    });
+  }
+
+  // Ẩn / Hiện số tài khoản ngân hàng (mặc định ẩn 50% con số)
   function updateBankDisplay() {
     if (!currentRecord || !valSoTk) return;
     if (isBankMasked) {
@@ -399,12 +424,12 @@ document.addEventListener('DOMContentLoaded', () => {
     currentRecord = null;
 
     // Xóa sạch dữ liệu trong DOM
-    valHoTen.textContent = '---';
-    valMs.textContent = '---';
-    valCccd.textContent = '---';
-    valChucVu.textContent = '---';
-    valMaNgach.textContent = '---';
-    valSoTk.textContent = '---';
+    if (valHoTen) valHoTen.textContent = '---';
+    if (valMs) valMs.textContent = '---';
+    if (valCccd) valCccd.textContent = '---';
+    if (valChucVu) valChucVu.textContent = '---';
+    if (valMaNgach) valMaNgach.textContent = '---';
+    if (valSoTk) valSoTk.textContent = '---';
 
     confirmedAlert.classList.add('d-none');
     confirmForm.classList.remove('d-none');
@@ -436,16 +461,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 5. In phiếu lương
   const triggerPrint = () => {
-    // Trước khi in, hiển thị số TK rõ ràng nếu có
-    const prevMask = isBankMasked;
+    // Trước khi in, hiển thị đầy đủ CCCD và số TK rõ ràng
+    const prevCccdMask = isCccdMasked;
+    const prevBankMask = isBankMasked;
+    isCccdMasked = false;
     isBankMasked = false;
+    updateCccdDisplay();
     updateBankDisplay();
 
     window.print();
 
     // Phục hồi lại trạng thái
     setTimeout(() => {
-      isBankMasked = prevMask;
+      isCccdMasked = prevCccdMask;
+      isBankMasked = prevBankMask;
+      updateCccdDisplay();
       updateBankDisplay();
     }, 500);
   };

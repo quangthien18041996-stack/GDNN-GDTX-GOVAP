@@ -151,15 +151,18 @@ function calculateSalaryBreakdown(item) {
   };
 }
 
-// Hàm làm mờ thông tin nhạy cảm
-function maskString(str, startVisible = 3, endVisible = 3) {
+// Hàm làm mờ 50% con số thông tin nhạy cảm (giữ đầu và cuối, ẩn 50% ở giữa)
+function maskHalf(str) {
   if (!str) return '';
   const s = String(str).trim();
-  if (s.length <= startVisible + endVisible) return s;
+  if (s.length <= 2) return '*'.repeat(s.length);
+  const hideCount = Math.ceil(s.length / 2);
+  const visibleTotal = s.length - hideCount;
+  const startVisible = Math.ceil(visibleTotal / 2);
+  const endVisible = visibleTotal - startVisible;
   const start = s.substring(0, startVisible);
-  const end = s.substring(s.length - endVisible);
-  const stars = '*'.repeat(Math.max(s.length - startVisible - endVisible, 3));
-  return `${start}${stars}${end}`;
+  const end = endVisible > 0 ? s.substring(s.length - endVisible) : '';
+  return `${start}${'*'.repeat(hideCount)}${end}`;
 }
 
 // 3. API Tra cứu thông tin cá nhân
@@ -252,10 +255,10 @@ app.post('/api/lookup', (req, res) => {
     data: {
       stt: record.stt,
       ho_ten: record.ho_ten,
-      cccd_masked: maskString(record.cccd, 4, 3),
+      cccd_masked: maskHalf(record.cccd),
       cccd_full: record.cccd,
       so_tk: record.so_tk || '',
-      so_tk_masked: maskString(record.so_tk || '', 4, 4),
+      so_tk_masked: maskHalf(record.so_tk || ''),
       ten_ngan_hang: record.ten_ngan_hang || '',
       hsl: record.hsl !== undefined ? record.hsl : 0,
       pccv: record.pccv !== undefined ? record.pccv : 0,
